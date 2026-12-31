@@ -1,6 +1,6 @@
 export const profile = {
   name: "Velu Murugan",
-  role: "AI Automation Engineer",
+  role: "AI Automation Engineer & Shopify Developer",
   email: "velu2k03@gmail.com",
   phone: "+63 969 155 9821",
   phoneHref: "tel:+639691559821",
@@ -8,8 +8,7 @@ export const profile = {
   github: "https://github.com/Velu2k03",
   loom: "https://www.loom.com/share/13931b7921eb4c19b00a6819fe9b7095",
   resume: "/Velu_Murugan_Resume_2026.pdf",
-  availability:
-    "Open to remote AI engineer and automation roles on collaborative teams.",
+  availability: "Open to remote roles and client projects.",
 };
 
 export const projects = [
@@ -91,7 +90,16 @@ export const skillGroups = [
   },
   {
     title: "Build & ship",
-    skills: ["Git/GitHub", "Docker", "Next.js", "TypeScript", "GCP", "Vercel"],
+    skills: [
+      "Shopify",
+      "Liquid",
+      "Git/GitHub",
+      "Docker",
+      "Next.js",
+      "TypeScript",
+      "GCP",
+      "Vercel",
+    ],
   },
 ];
 

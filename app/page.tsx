@@ -1,25 +1,18 @@
-import { Navbar } from "./components/Navbar";
-import Hero from "./components/Hero";
+import { pageMetadata } from "../lib/site";
+import { PageSchema } from "./components/PageSchema";
 import { Projects } from "./components/Projects";
-import { Skills } from "./components/Skills";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
-import { ResumeShowcase } from "./components/ResumeShowcase";
-import { ExperienceEducation } from "./components/ExperienceEducation";
-
+import { Resources } from "./components/Resources";
+import { About } from "./components/ExperienceEducation";
+import Hero from "./components/Hero";
+export const metadata = pageMetadata("/");
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main id="main-content">
-        <Hero />
-        <Projects />
-        <Skills />
-        <ExperienceEducation />
-        <ResumeShowcase />
-        <Contact />
-      </main>
-      <Footer />
+      <PageSchema path="/" />
+      <Hero />
+      <Projects />
+      <Resources />
+      <About />
     </>
   );
 }

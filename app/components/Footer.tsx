@@ -1,22 +1,16 @@
-import { ArrowUpRight } from "lucide-react";
-import { profile } from "../../lib/portfolio";
-
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUp } from "lucide-react";
 export function Footer() {
   return (
-    <footer className="section-wrap">
-      <div className="flex flex-col justify-between gap-4 border-t border-stone-300 py-7 text-xs text-stone-600 sm:flex-row sm:items-center">
-        <p>
-          &copy; {new Date().getFullYear()} {profile.name}{" "}
-          <span className="mx-2 text-stone-400">/</span> {profile.role}
-        </p>
-        <a
-          className="text-link"
-          href={profile.github}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Keep up with what I&apos;m building{" "}
-          <ArrowUpRight size={14} aria-hidden="true" />
+    <footer>
+      <div className="wrap">
+        <Link href="/" className="brand">
+          <Image src="/icon.svg" alt="" width={38} height={38} />
+          Velu Murugan
+        </Link>
+        <a className="plain" href="#top">
+          Back to top <ArrowUp />
         </a>
       </div>
     </footer>

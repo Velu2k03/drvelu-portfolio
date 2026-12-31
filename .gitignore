@@ -32,3 +32,7 @@ test-results
 *.njsproj
 *.sln
 *.sw?
+
+# Local design reference output
+.taste-skill/
+.next-preview/

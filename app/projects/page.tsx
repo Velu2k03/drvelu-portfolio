@@ -1,24 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/site";
+import { PageSchema } from "../components/PageSchema";
+import { Featured } from "../components/Featured";
 import { Projects } from "../components/Projects";
-import { Contact } from "../components/Contact";
-import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
-
-export const metadata: Metadata = {
-  title: "AI & Automation Projects",
-  description:
-    "Explore Medical RAG Chatbot, CashDash.ai, Smart AI HR Scheduler, and Household Bills Dashboard, with source code on GitHub.",
-};
-
+export const metadata = pageMetadata("/projects");
 export default function ProjectsPage() {
   return (
     <>
-      <Navbar />
-      <main id="main-content" className="pt-10">
-        <Projects standalone />
-        <Contact />
-      </main>
-      <Footer />
+      <PageSchema path="/projects" />
+      <Featured standalone />
+      <Projects standalone />
     </>
   );
 }

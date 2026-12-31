@@ -1,46 +1,38 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
+import { origin } from "../lib/site";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import { Contact } from "./components/Contact";
+import { Theme } from "./components/ThemeToggle";
 import "./globals.css";
+import "./studio.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "./manrope.woff2",
+  weight: "200 800",
   variable: "--font-sans",
   display: "swap",
 });
-const title = "Velu Murugan | AI Automation Engineer";
-const description =
-  "AI automation with n8n, Python, and LLM integrations. Explore Velu Murugan’s projects, GitHub, video intro, and resume. Open to remote junior AI roles.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://drvelu-portfolio.vercel.app"),
-  title: { default: title, template: "%s | Velu Murugan" },
-  description,
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    locale: "en_US",
-    siteName: "Velu Murugan",
-  },
-  twitter: { card: "summary", title, description },
-  icons: { icon: "/icon.svg" },
+  metadataBase: new URL(origin),
+  icons: { icon: "/icon.svg", apple: "/images/velu-mark.png" },
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={manrope.variable}>
-      <body className="antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:p-4 focus:text-stone-900"
-        >
-          Skip to content
-        </a>
-        {children}
+    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+      <body id="top">
+        <Theme>
+          <a className="skip" href="#main-content">
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="main-content" tabIndex={-1}>
+            {children}
+            <Contact />
+          </main>
+          <Footer />
+        </Theme>
       </body>
     </html>
   );

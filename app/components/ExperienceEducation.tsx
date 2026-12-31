@@ -1,50 +1,69 @@
-import { education, experience } from "../../lib/portfolio";
-
-export function ExperienceEducation() {
+import { education, experience, profile } from "../../lib/portfolio";
+import { Skills } from "./Skills";
+import { ResumeShowcase } from "./ResumeShowcase";
+import Image from "next/image";
+import { Briefcase, GraduationCap, ChevronDown } from "lucide-react";
+export function About({ standalone = false }) {
+  const Heading = standalone ? "h1" : "h2";
+  const Item = standalone ? "h2" : "h3";
   return (
-    <section id="experience" className="section-wrap section-space">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow mb-3">03 / Background</p>
-          <h2 className="section-title">From science to systems.</h2>
-        </div>
-        <p className="max-w-sm text-sm leading-relaxed text-stone-600">
-          Science taught me to investigate. Teaching taught me to explain. I
-          bring both to building AI tools and working with a team.
-        </p>
-      </div>
-      <div className="grid gap-10 md:grid-cols-2 md:gap-16">
-        {[
-          { title: "Experience", items: experience },
-          { title: "Education & certifications", items: education },
-        ].map((group) => (
-          <div key={group.title}>
-            <h3 className="mb-6 border-b border-stone-300 pb-4 text-sm font-semibold">
-              {group.title}
-            </h3>
-            <div className="space-y-7">
-              {group.items.map((item) => (
-                <article
-                  key={item.title}
-                  className="relative border-l border-stone-300 pl-5"
-                >
-                  <span
-                    className="absolute -left-[4px] top-1 h-[7px] w-[7px] rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
-                  <p className="font-mono text-xs text-stone-500">
-                    {item.period}
-                  </p>
-                  <h4 className="mt-2 text-base font-semibold">{item.title}</h4>
-                  <p className="mt-1 text-sm text-accent">{item.org}</p>
-                  <p className="mt-3 text-sm leading-6 text-stone-600">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
-            </div>
+    <section id="about">
+      <div className="wrap">
+        <div className="split">
+          <div>
+            <Heading>{standalone ? "About Velu Murugan" : "About me"}</Heading>
+            <Image
+              src="/images/velu-formal-portrait.jpg"
+              className="aboutPortrait"
+              alt="Velu Murugan"
+              width={210}
+              height={245}
+              unoptimized
+            />
+            <p>
+              {profile.location}
+              <br />
+              {profile.availability}
+            </p>
           </div>
-        ))}
+          <div>
+            <p>
+              I’m a Shopify developer and AI automation engineer. Before I built
+              stores and apps, I studied biology and taught science, math and
+              English in Cabuyao.
+            </p>
+            <p>
+              When we work together, I’ll ask you to walk me through a real
+              order or a task you repeat every week. That helps me see where
+              customers get stuck or where your team loses time.
+            </p>
+            <ResumeShowcase />
+          </div>
+        </div>
+        <div className="background">
+          <details id="experience" open={standalone}>
+            <summary>
+              Experience and education <ChevronDown />
+            </summary>
+            {[...experience, ...education].map((item, index) => (
+              <div key={item.title}>
+                <Item className="entryTitle">
+                  {index < experience.length ? (
+                    <Briefcase aria-hidden />
+                  ) : (
+                    <GraduationCap aria-hidden />
+                  )}
+                  {item.title}
+                </Item>
+                <small>
+                  {item.org} · {item.period}
+                </small>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          </details>
+          <Skills expanded={standalone} />
+        </div>
       </div>
     </section>
   );

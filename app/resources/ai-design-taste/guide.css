@@ -1,0 +1,250 @@
+.taste {
+  padding-top: 32px;
+}
+.taste h1::after {
+  content: ".";
+  color: var(--accent);
+}
+.taste h1 {
+  margin: 22px 0;
+  max-width: 23ch;
+  font-weight: 740;
+  line-height: 1.04;
+}
+.taste .alternate {
+  color: var(--accent);
+}
+.taste .lead,
+.take p {
+  max-width: 66ch;
+  font-size: clamp(16px, 1.5vw, 18px);
+}
+.sourceNote,
+.categoryRow output {
+  font-size: 14px;
+}
+.taste strong {
+  color: var(--ink);
+}
+.tasteTools,
+.categoryRow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tasteTools {
+  margin: 36px 0 10px;
+}
+.tasteTools .search {
+  width: min(100%, 420px);
+  min-height: 46px;
+}
+.tasteTools .search input {
+  font-size: 16px;
+}
+.categoryRow {
+  border-bottom: 1px solid var(--edge);
+}
+.categoryRow .filters button {
+  position: relative;
+  border: none;
+}
+.categoryRow .filters span {
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: var(--accent);
+}
+.taste .sourceNote {
+  max-width: 74ch;
+  margin-top: 16px;
+}
+.repoGroup,
+.take {
+  padding: 36px 0;
+  border: 0;
+}
+.repoGroup + .repoGroup {
+  padding-top: 0;
+}
+.repoGroup h2 {
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+.repoGroup ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.repoGroup li {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.repoGroup h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.repoGroup h3 a {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  align-items: center;
+}
+.repoGroup h3 a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.repoGroup h3 svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.repoGroup small {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.repoGroup p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.repoGroup p strong {
+  display: block;
+  font-weight: 690;
+  font-size: 13px;
+}
+.repoGroup .alternate {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.repoGroup li:is(:hover, :focus-within) {
+  border-color: var(--accent);
+  background: radial-gradient(
+    ellipse at 100% 0%,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 68%
+  );
+}
+.take {
+  border-top: 1px solid var(--edge);
+  padding-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repoGroup svg,
+  .repoGroup li {
+    transition:
+      transform 0.25s,
+      border-color 0.25s;
+  }
+  .repoGroup li:hover h3 svg {
+    transform: translate(2px, -2px);
+  }
+  .taste .confirm {
+    animation: confirm 0.36s cubic-bezier(0.2, 1.55, 0.5, 1);
+  }
+}
+@keyframes confirm {
+  from {
+    transform: scale(0.65);
+  }
+}
+@media (max-width: 900px) {
+  .repoGroup ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .taste {
+    padding-top: 16px;
+  }
+  .taste h1 {
+    font-size: clamp(32px, 9.25vw, 44px);
+    margin: 16px 0;
+  }
+
+  .tasteTools {
+    margin-top: 24px;
+    gap: 10px;
+  }
+  .tasteTools .search,
+  .tasteTools button {
+    width: 100%;
+  }
+  .categoryRow {
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+  .categoryRow .filters {
+    gap: 0 14px;
+  }
+  .categoryRow .filters button {
+    font-size: 13px;
+  }
+  .categoryRow output {
+    font-size: 12px;
+  }
+  .repoGroup {
+    padding: 26px 0;
+  }
+  .repoGroup ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.guideIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  align-items: center;
+  gap: 3%;
+}
+.guideIntro img {
+  width: 100%;
+  height: auto;
+}
+.guideIntro h1 {
+  font-size: clamp(36px, 4.8vw, 56px);
+  text-wrap: balance;
+}
+.repoIcon {
+  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.6;
+  margin-bottom: 15px;
+}
+.repoGroup h3 {
+  hyphens: auto;
+  line-height: 1.22;
+}
+.repoGroup h3 a {
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .guideIntro {
+    display: block;
+  }
+  .guideIntro img {
+    width: min(50vw, 190px);
+    margin: 14px auto 0;
+  }
+  .taste .guideIntro h1 {
+    font-size: clamp(31px, 9.25vw, 44px);
+  }
+  .categoryRow .filters {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 5px;
+  }
+}
